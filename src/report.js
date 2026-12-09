@@ -38,7 +38,8 @@ const line = t => `- ${t.title} · ${t.owner ?? 'Chưa giao'} · ${dm(t.due)}`;
 // Báo cáo riêng của một người: việc quá hạn và việc sắp đến hạn của người đó.
 function personalReport(tasks, now, name) {
   const g = groupByOwner(tasks, now)[name];
-  if (!g) return `Không có ai tên ${name} trong nhóm`;
+  // Tên không có trong nhóm: giữ dòng báo cũ, thêm dòng gợi ý các tên hợp lệ (lấy từ team.js).
+  if (!g) return `Không có ai tên ${name} trong nhóm\nTrong nhóm có: ${team.join(', ')}`;
   return [
     `Báo cáo tuần của ${name} đến ${now.toLocaleDateString('vi-VN')}`,
     `Quá hạn: ${g.late.length}`,
